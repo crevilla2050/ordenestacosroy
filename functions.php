@@ -4,6 +4,23 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 /**
+ * Checks if a user has an admin role.
+ *
+ * @param int $userId The user ID.
+ * @return bool True if the user is an admin, false otherwise.
+ */
+function checkUserRole(int $userId): bool {
+    require 'db.php';
+    global $pdo;
+
+    $stmt = $pdo->prepare("SELECT int_status FROM tbl_usuarios WHERE id_usuario = ?");
+    $stmt->execute([$userId]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $user && $user['int_status'] >= 3;
+}
+
+/**
  * Obtains the last id_control_fecha from tbl_control_fechas and stores it in a session variable.
  *
  * @return int|false The id_control_fecha if found, false otherwise.
@@ -33,7 +50,7 @@ function getAndStoreLastControlFechaId() {
                 $interval = $start->diff($now);
                 $hoursPassed = $interval->h + ($interval->days * 24);
 
-                $maxTurnoHours = 12; // Adjust as needed
+                $maxTurnoHours = 14; // Adjust as needed
 
                 if ($hoursPassed > $maxTurnoHours) {
                     // Close turno
@@ -48,30 +65,19 @@ function getAndStoreLastControlFechaId() {
                     return $result['id_control_fechas'];
                 }
             } else {
-                // Turno is closed, ask if new turno should be opened (cannot do interactive in PHP)
-                // For now, automatically open new turno
-                $insertStmt = $pdo->prepare("INSERT INTO tbl_control_fechas (dt_fecha_calendario, dt_comienzo_labores) VALUES (CURDATE(), NOW())");
-                $insertStmt->execute();
-                $newId = $pdo->lastInsertId();
-                $_SESSION['id_control_fecha'] = $newId;
-                return $newId;
+                // Turno is closed, redirect to open_shift.php
+                header('Location: open_shift.php');
+                exit;
             }
         } else {
-            // No control fecha found, create a new one
-            $insertStmt = $pdo->prepare("INSERT INTO tbl_control_fechas (dt_fecha_calendario, dt_comienzo_labores) VALUES (CURDATE(), NOW())");
-            $success = $insertStmt->execute();
-            if (!$success) {
-                error_log('Failed to insert new control fecha record in getAndStoreLastControlFechaId()');
-            }
-            $newId = $pdo->lastInsertId();
-            $_SESSION['id_control_fecha'] = $newId;
-            return $newId;
+            // No control fecha found, redirect to open_shift.php
+            header('Location: open_shift.php');
+            exit;
         }
     } catch (PDOException $e) {
         error_log('PDOException in getAndStoreLastControlFechaId(): ' . $e->getMessage());
         return false;
     }
-
 }
 /**
  * Get control fechas between start and end dates.

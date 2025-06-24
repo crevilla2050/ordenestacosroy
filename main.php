@@ -14,6 +14,23 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
+// Get logged in user's username
+try {
+    $stmtUser = $pdo->prepare("SELECT chr_username FROM tbl_usuarios WHERE id_usuario = ?");
+    $stmtUser->execute([$_SESSION['user_id']]);
+    $userRow = $stmtUser->fetch(PDO::FETCH_ASSOC);
+    $loggedInUsername = $userRow ? htmlspecialchars($userRow['chr_username']) : 'Usuario';
+} catch (PDOException $e) {
+    $loggedInUsername = 'Usuario';
+}
+
+// Set control fecha session variable
+$idControlFechaResult = getAndStoreLastControlFechaId();
+if ($idControlFechaResult === false) {
+    $_SESSION['id_control_fecha'] = 0; // Set default or handle error as needed
+}
+$idControlFecha = $_SESSION['id_control_fecha'];
+
 $error = '';
 $orders = [];
 $orderDetails = [];
@@ -112,6 +129,10 @@ if (isset($_SESSION['message']) && $_SESSION['message'] !== '') {
   </div>
 </nav>
 
+<div class="container mt-3">
+    <h4>Bienvenido usuario: <?= $loggedInUsername ?></h4>
+</div>
+
 <div class="container-fluid mt-3">
     <div class="row">
         <div class="col-md-3">
@@ -127,10 +148,41 @@ if (isset($_SESSION['message']) && $_SESSION['message'] !== '') {
     <button type="button" id="btnNuevaOrden" class="btn btn-primary mb-2 w-100">Nueva Orden</button>
     <button type="submit" name="modify_order" class="btn btn-secondary mb-2 w-100" disabled id="btnModifyOrder" onclick="setModifyOrderHiddenFields()">Modificar Orden</button>
     <button type="submit" name="cancel_order" class="btn btn-danger mb-2 w-100" disabled id="btnCancelOrder">Cancelar Orden</button>
+
+<!-- Modal for elevated user credentials -->
+<div class="modal fade" id="elevatedUserModal" tabindex="-1" aria-labelledby="elevatedUserModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="elevatedUserForm" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="elevatedUserModalLabel">Autenticación Requerida</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="elevatedUsername" class="form-label">Usuario</label>
+          <input type="text" class="form-control" id="elevatedUsername" name="elevatedUsername" required>
+        </div>
+        <div class="mb-3">
+          <label for="elevatedPassword" class="form-label">Contraseña</label>
+          <input type="password" class="form-control" id="elevatedPassword" name="elevatedPassword" required>
+        </div>
+        <div id="elevatedUserError" class="text-danger" style="display:none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Autenticar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const btnCancel = document.getElementById('btnCancelOrder');
     const orderForm = document.getElementById('orderForm');
+
+    // Assume userLevel is passed from PHP session to JS
+    const userLevel = <?= isset($_SESSION['user_id']) && function_exists('checkUserRole') ? (checkUserRole($_SESSION['user_id']) ? 3 : 2) : 2 ?>;
 
     btnCancel.addEventListener('click', function(event) {
         event.preventDefault();
@@ -140,15 +192,77 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         const confirmCancel = confirm('¿Está seguro que desea cancelar la orden seleccionada?');
-        if (confirmCancel) {
-            // Set order_id hidden input from selected row
-            const orderId = selectedRow.getAttribute('data-order-id');
-            console.log('Cancel order: setting order_id to', orderId);
+        if (!confirmCancel) {
+            return;
+        }
+        const orderId = selectedRow.getAttribute('data-order-id');
+        if (userLevel >= 3) {
+            // User has sufficient level, proceed directly
             document.getElementById('order_id').value = orderId;
-            // Set cancel_order hidden input to "1" to indicate cancel action
             document.getElementById('cancel_order').value = "1";
-            // Submit the form
             orderForm.submit();
+        } else {
+            // User level < 3, show modal for elevated user credentials
+            const elevatedUserModal = new bootstrap.Modal(document.getElementById('elevatedUserModal'));
+            elevatedUserModal.show();
+
+            // Handle modal form submission
+            const elevatedUserForm = document.getElementById('elevatedUserForm');
+            const errorDiv = document.getElementById('elevatedUserError');
+
+            elevatedUserForm.onsubmit = function(e) {
+                e.preventDefault();
+                errorDiv.style.display = 'none';
+                const username = document.getElementById('elevatedUsername').value.trim();
+                const password = document.getElementById('elevatedPassword').value;
+
+                if (!username || !password) {
+                    errorDiv.textContent = 'Por favor ingrese usuario y contraseña.';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                // Send AJAX request to verify elevated user
+                fetch('actions.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: new URLSearchParams({
+                        action: 'verifyElevatedUser',
+                        username: username,
+                        password: password
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Close modal
+                        elevatedUserModal.hide();
+                        // Set hidden inputs and submit form
+                        document.getElementById('order_id').value = orderId;
+                        document.getElementById('cancel_order').value = "1";
+                        // Add hidden input for elevated user verification
+                        let input = document.getElementById('elevated_user_verified');
+                        if (!input) {
+                            input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = 'elevated_user_verified';
+                            input.id = 'elevated_user_verified';
+                            orderForm.appendChild(input);
+                        }
+                        input.value = '1';
+                        orderForm.submit();
+                    } else {
+                        errorDiv.textContent = data.message || 'Credenciales inválidas o usuario no autorizado.';
+                        errorDiv.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    errorDiv.textContent = 'Error en la verificación: ' + error;
+                    errorDiv.style.display = 'block';
+                });
+            };
         }
     });
 
@@ -160,6 +274,11 @@ document.addEventListener('DOMContentLoaded', function() {
     [btnModify, btnClose, btnPrint].forEach(button => {
         button.addEventListener('click', () => {
             document.getElementById('cancel_order').value = "";
+            // Also remove elevated_user_verified hidden input if exists
+            const input = document.getElementById('elevated_user_verified');
+            if (input) {
+                input.remove();
+            }
         });
     });
 });

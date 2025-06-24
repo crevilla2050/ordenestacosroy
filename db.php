@@ -1,7 +1,7 @@
 <?php
 // Database connection settings
 $host = 'localhost';
-$dbname = 'db_tacosroy_trujano';
+$dbname = 'db_tacosoftapp';
 $user = 'root';
 $pass = 't4a2x0a6';
 

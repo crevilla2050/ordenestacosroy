@@ -9,13 +9,6 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-// Set control fecha session variable
-$idControlFechaResult = getAndStoreLastControlFechaId();
-if ($idControlFechaResult === false) {
-    $_SESSION['id_control_fecha'] = 0; // Set default or handle error as needed
-}
-$idControlFecha = $_SESSION['id_control_fecha'];
-
 // Get selected table from GET parameter
 if (!isset($_GET['selected_table']) || empty($_GET['selected_table'])) {
     // No table selected, redirect back to main.php with error

@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once 'db.php';
+require_once 'functions.php';
 
 $error = '';
 
@@ -21,8 +22,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($result) {
             $_SESSION['user_id'] = $result['id_usuario'];
             $_SESSION['user_level'] = $result['int_status'];
-            header('Location: main.php');
-            exit;
+
+            // Check shift status and redirect accordingly
+            $shiftId = getAndStoreLastControlFechaId();
+            if ($shiftId === false) {
+                $error = "Error checking shift status.";
+            }
+            // getAndStoreLastControlFechaId handles redirection to open_shift.php if needed
+            // If shift is open and valid, redirect to main.php
+            if ($shiftId && $shiftId > 0) {
+                header('Location: main.php');
+                exit;
+            }
         } else {
             $error = "Usuario/Contraseña incorrectos";
         }
