@@ -167,7 +167,7 @@ CREATE TABLE `tbl_control_fechas` (
   `chr_control` varchar(256) CHARACTER SET utf8mb3 COLLATE utf8mb3_spanish_ci DEFAULT NULL,
   `bit_activo` int DEFAULT '1',
   PRIMARY KEY (`id_control_fechas`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_spanish_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -176,6 +176,7 @@ CREATE TABLE `tbl_control_fechas` (
 
 LOCK TABLES `tbl_control_fechas` WRITE;
 /*!40000 ALTER TABLE `tbl_control_fechas` DISABLE KEYS */;
+INSERT INTO `tbl_control_fechas` VALUES (1,'2025-06-24 00:00:00','2025-06-24 01:47:37',NULL,NULL,1);
 /*!40000 ALTER TABLE `tbl_control_fechas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1210,7 +1211,7 @@ CREATE TABLE `tbl_usuarios` (
 
 LOCK TABLES `tbl_usuarios` WRITE;
 /*!40000 ALTER TABLE `tbl_usuarios` DISABLE KEYS */;
-INSERT INTO `tbl_usuarios` VALUES (1,'admin','8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',NULL,NULL,1,1),(2,'Cajero','936400f151ba2146a86cfcc342279f57',NULL,NULL,2,1),(3,'mesero','85770ae9def3473f559e0dbe0609060a',NULL,NULL,3,1),(4,'SuperAdmin','$1$tacosroy$SmclA8WwJTC8i0uUirgCf1',NULL,NULL,1,1),(5,'usuario','5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5',NULL,NULL,2,1);
+INSERT INTO `tbl_usuarios` VALUES (1,'admin','8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918',NULL,NULL,3,1),(2,'Cajero','936400f151ba2146a86cfcc342279f57',NULL,NULL,2,1),(3,'mesero','85770ae9def3473f559e0dbe0609060a',NULL,NULL,1,1),(4,'SuperAdmin','$1$tacosroy$SmclA8WwJTC8i0uUirgCf1',NULL,NULL,4,1),(5,'usuario','5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5',NULL,NULL,1,1);
 /*!40000 ALTER TABLE `tbl_usuarios` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -2059,4 +2060,4 @@ SET character_set_client = @saved_cs_client;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-06-24  1:31:43
+-- Dump completed on 2025-06-24  1:55:19

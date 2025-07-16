@@ -137,25 +137,25 @@ if (isset($_SESSION['message']) && $_SESSION['message'] !== '') {
     <div class="row">
         <div class="col-md-3">
             <h5>Acciones</h5>
-<form method="post" action="actions.php" id="orderForm">
-    <input type="hidden" name="selected_table" id="selected_table" value="" />
-    <input type="hidden" name="new_order" id="new_order" value="0" />
-    <input type="hidden" name="order_id" id="order_id" value="" />
-    <input type="hidden" name="table_id" id="table_id" value="" />
-    <input type="hidden" name="comanda_number" id="comanda_number" value="" />
-    <input type="hidden" name="tipo_precio_id" id="tipo_precio_id" value="" />
-    <input type="hidden" name="cancel_order" id="cancel_order" value="" />
-    <button type="button" id="btnNuevaOrden" class="btn btn-primary mb-2 w-100">Nueva Orden</button>
-    <button type="submit" name="modify_order" class="btn btn-secondary mb-2 w-100" disabled id="btnModifyOrder" onclick="setModifyOrderHiddenFields()">Modificar Orden</button>
-    <button type="submit" name="cancel_order" class="btn btn-danger mb-2 w-100" disabled id="btnCancelOrder">Cancelar Orden</button>
+    <form method="post" action="actions.php" id="orderForm" novalidate>
+        <input type="hidden" name="selected_table" id="selected_table" value="" />
+        <input type="hidden" name="new_order" id="new_order" value="0" />
+        <input type="hidden" name="order_id" id="order_id" value="" />
+        <input type="hidden" name="table_id" id="table_id" value="" />
+        <input type="hidden" name="comanda_number" id="comanda_number" value="" />
+        <input type="hidden" name="tipo_precio_id" id="tipo_precio_id" value="" />
+        <input type="hidden" name="cancel_order" id="cancel_order" value="" />
+        <button type="button" id="btnNuevaOrden" class="btn btn-primary mb-2 w-100">Nueva Orden</button>
+        <button type="submit" name="modify_order" class="btn btn-secondary mb-2 w-100" disabled id="btnModifyOrder" onclick="return setModifyOrderHiddenFields(event)">Modificar Orden</button>
+        <button type="submit" name="cancel_order" class="btn btn-danger mb-2 w-100" disabled id="btnCancelOrder">Cancelar Orden</button>
 
 <!-- Modal for elevated user credentials -->
 <div class="modal fade" id="elevatedUserModal" tabindex="-1" aria-labelledby="elevatedUserModalLabel" aria-hidden="true">
   <div class="modal-dialog">
-    <form id="elevatedUserForm" class="modal-content">
+    <form id="elevatedUserForm" class="modal-content" novalidate>
       <div class="modal-header">
         <h5 class="modal-title" id="elevatedUserModalLabel">Autenticación Requerida</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
       <div class="modal-body">
         <div class="mb-3">
@@ -381,26 +381,21 @@ function openPrintPreview() {
 </div>
 
 <script>
-function setModifyOrderHiddenFields() {
+function setModifyOrderHiddenFields(event) {
+    // Prevent form submission if no order is selected
+    const selectedRow = document.querySelector('.order-row.table-primary');
+    if (!selectedRow) {
+        alert('Por favor seleccione una orden para modificar.');
+        event.preventDefault();
+        return false;
+    }
     // Set new_order to 0 explicitly for modify_order
     document.getElementById('new_order').value = '0';
-    // Set selected_table to empty or appropriate value if needed
     document.getElementById('selected_table').value = '';
-    // Set order_id and table_id from selected order row
-    const selectedRow = document.querySelector('.order-row.table-primary');
-    if (selectedRow) {
-        document.getElementById('order_id').value = selectedRow.getAttribute('data-order-id') || '';
-        // Get table_id from the "Mesa" column (4th column, zero-based index 3)
-        const mesaCell = selectedRow.cells[3];
-        if (mesaCell) {
-            document.getElementById('table_id').value = mesaCell.textContent.trim();
-        } else {
-            document.getElementById('table_id').value = '';
-        }
-    } else {
-        document.getElementById('order_id').value = '';
-        document.getElementById('table_id').value = '';
-    }
+    document.getElementById('order_id').value = selectedRow.getAttribute('data-order-id') || '';
+    const mesaCell = selectedRow.cells[3];
+    document.getElementById('table_id').value = mesaCell ? mesaCell.textContent.trim() : '';
+    return true;
 }
 </script>
             <div id="lblTimer"></div>

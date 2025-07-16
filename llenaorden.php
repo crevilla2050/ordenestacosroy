@@ -319,12 +319,12 @@ $(document).ready(function() {
           data.forEach((variant, index) => {
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
-            checkbox.id = 'variant_' + variant.variant_id;
-            checkbox.value = variant.variant_id;
+            checkbox.id = 'variant_' + variant['ID Variante'];
+            checkbox.value = variant['ID Variante'];
             checkbox.name = 'variants';
             const label = document.createElement('label');
             label.htmlFor = checkbox.id;
-            label.textContent = variant.variant_name;
+            label.textContent = variant['Variante'];
             const container = document.createElement('div');
             container.style.marginBottom = '5px';
             container.appendChild(checkbox);
@@ -407,9 +407,9 @@ $(document).ready(function() {
     fetch('actions.php', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
+        'Content-Type': 'application/json',
       },
-      body: new URLSearchParams({
+      body: JSON.stringify({
         action: 'addItem',
         orderId: <?php echo json_encode($_SESSION['order_id']); ?>,
         productId: productId,
