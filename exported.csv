@@ -1,0 +1,229 @@
+﻿"ID_Producto"	"Nombre_Producto"	"Descripcion"	"ID_Categoria"	"Categoria"	"Precio"	"Estado_Activo"	"Orden_Visual"
+25	"Tortilla adicional"	"Tortilla adicional"	1	"Extras"	2,00	"Activo"	0,00
+36	"Tostada adicional"	"Tostada adicional para cualquier alimento"	1	"Extras"	3,00	"Activo"	0,00
+106	"Tortilla de Harina Extra"	"Tortilla de Harina Extra"	1	"Extras"	3,00	"Activo"	0,00
+107	"Orden Guacamole"	"Orden Guacamole"	1	"Extras"	20,00	"Activo"	0,00
+108	"Orden Zanahoria"	"Orden Zanahoria"	1	"Extras"	20,00	"Activo"	0,00
+354	"Comanda Extraviada"	"Comanda perdida o extraviada"	1	"Extras"	350,00	"Activo"	0,00
+5	"Taco Maciza de Res"	"Tacos de maciza de Res"	2	"Tacos al Vapor Maiz"	24,00	"Activo"	0,00
+6	"Taco Maciza de Puerco"	"Tacos de maciza de puerco"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+7	"Taco Lengua de cerdo"	"Tacos de lengua de cerdo al vapor"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+8	"Taco de Carnitas"	"Tacos de carnitas"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+9	"Taco de Buche"	"Tacos de buche"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+10	"Taco de Oreja"	"Tacos de oreja de cerdo"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+11	"Taco de Azadura"	"Tacos de azadura"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+12	"Taco de Trompa"	"Tacos de trompa de cerdo"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+13	"Taco de Pollo"	"Tacos de pollo"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+133	"Taco de Cabeza de Puerco"	"Taco de cabeza de puerco"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+134	"Taco de Nana"	"Taco de nana de cerdo"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+135	"Taco de Surtida"	"Taco de carne surtida"	2	"Tacos al Vapor Maiz"	21	"Activo"	0,00
+202	"Taco de Corazon"	"Tacos de corazon"	2	"Tacos al Vapor Maiz"	0,00	"Activo"	0,00
+316	"Taco Lengua de Res"	"Taco Lengua de Res"	2	"Tacos al Vapor Maiz"	26,00	"Activo"	0,00
+321	"Taco cabeza de RES"	"Taco cabeza de RES"	2	"Tacos al Vapor Maiz"	0,00	"Activo"	0,00
+70	"T. Ahogado Maciza de Res"	"Taco ahogado en salsa y guacamole de Maciza de Res"	3	"Tacos Ahogados"	26,00	"Activo"	0,00
+71	"T. Ahogado Maciza de Puerco"	"Taco ahogado de maciza de puerco"	3	"Tacos Ahogados"	23	"Activo"	0,00
+72	"T. Ahogado Lengua de Puerco"	"Taco ahogado de lengua de puerco"	3	"Tacos Ahogados"	23	"Activo"	0,00
+73	"T. Ahogado de Carnitas"	"Taco ahogado de carnitas mixtas"	3	"Tacos Ahogados"	23	"Activo"	0,00
+74	"T. Ahogado de Buche"	"Taco ahogado de Buche"	3	"Tacos Ahogados"	23	"Activo"	0,00
+75	"T. Ahogado de Oreja"	"Taco Ahogado de Oreja"	3	"Tacos Ahogados"	23	"Activo"	0,00
+76	"T. Ahogado de Azadura"	"Taco ahogado de Azadura"	3	"Tacos Ahogados"	23	"Activo"	0,00
+77	"T. Ahogado de Trompa"	"Taco ahogado de trompa"	3	"Tacos Ahogados"	23	"Activo"	0,00
+78	"T. Ahogado de Cabeza"	"Taco ahogado de cabeza"	3	"Tacos Ahogados"	23	"Activo"	0,00
+80	"Taco ahogado al Pastor"	"Taco Ahogado al pastor"	3	"Tacos Ahogados"	23	"Activo"	0,00
+295	"Taco Ahogado de Bistec"	"Taco ahogado de bistec"	3	"Tacos Ahogados"	26,00	"Activo"	0,00
+296	"Taco ahogado harina puerco"	"Taco harina"	3	"Tacos Ahogados"	23	"Activo"	0,00
+297	"Taco ahogado de pollo"	"Taco ahogado de pollo"	3	"Tacos Ahogados"	23	"Activo"	0,00
+307	"Taco Ahogado de Arrachera"	"Taco Ahogado"	3	"Tacos Ahogados"	32,00	"Activo"	0,00
+347	"Taco Ahogado de Costilla"	"Taco ahogado de costilla"	3	"Tacos Ahogados"	26,00	"Activo"	0,00
+14	"Bistec de res"	"Tacos de bistec de res"	4	"Tacos a la plancha"	24,00	"Activo"	0,00
+15	"Taco de Pastor"	"Tacos al pastor"	4	"Tacos a la plancha"	20,00	"Activo"	0,00
+16	"Taco de Bistec con queso"	"Taco de bistec de res con quesillo"	4	"Tacos a la plancha"	28,00	"Activo"	0,00
+17	"Taco de Pastor con quesillo"	"Taco al pastor con quesillo"	4	"Tacos a la plancha"	25,00	"Activo"	0,00
+117	"Tacos de costilla enchilada"	"Tacos de costilla enchilada"	4	"Tacos a la plancha"	24,00	"Activo"	0,00
+119	"Taco de puerco con Queso"	"Taco de puerco con Queso"	4	"Tacos a la plancha"	24,00	"Activo"	0,00
+120	"Taco de res con Queso"	"Taco de res con Queso"	4	"Tacos a la plancha"	28,00	"Activo"	0,00
+121	"Taco de costilla con queso"	"Taco de costilla con queso"	4	"Tacos a la plancha"	28,00	"Activo"	0,00
+125	"Taco de Pollo con Queso"	"Taco de pollo con queso"	4	"Tacos a la plancha"	25,00	"Activo"	0,00
+292	"Taco Arrachera Maiz"	"Taco de Arrachera Maiz"	4	"Tacos a la plancha"	30,00	"Activo"	0,00
+294	"Taco Arrachera con Queso"	"Taco Arrachera con Queso"	4	"Tacos a la plancha"	34,00	"Activo"	0,00
+18	"Mula Terca Bistec"	"Tocino/Jamón/Bistec de res"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+19	"Plato Suizo de Bistec"	"Plato suizo con Bistec de res"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+21	"Alambre Especial"	"Cebolla, Chile morrón, Tocino, Bistec de Res, Jamón, Champiñones, Carne al pastor y Quesillo"	5	"Preparados Maiz"	130,00	"Activo"	0,00
+22	"Mata Hambre"	"Cebolla, Chile Morrón, Tocino, Bistec de Res, Jamón, Carne al pastor, Tomate y Quesillo"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+23	"Plato Mixto Bistec"	"Tocino, Jamón, Carne al pastor, Salsa Mexicana y quesillo"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+24	"Vegetariano"	"Cebolla, Chile Morrón, Tomate, Champiñones y quesillo"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+203	"Plato suizo al pastor"	"Plato suizo con carne al pastor"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+204	"Plato Suizo Combinado"	"Plato Suizo combinado con pastor y bistec de res"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+205	"Mula Terca Pastor"	"Mula terca con carne pastor"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+206	"Mula Terca Combinada"	"Mula terca combinada"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+207	"Plato mixto al pastor"	"plato mixto al pastor"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+312	"Alambre de Arrachera"	"Alambre de Arrachera"	5	"Preparados Maiz"	0,00	"Activo"	0,00
+28	"Queso Fundido Sencillo"	"Queso fundido normal"	6	"Quesos fundidos Maiz"	90,00	"Activo"	0,00
+29	"Queso Fundido Bistec"	"Queso fundido combinado con bistec"	6	"Quesos fundidos Maiz"	100,00	"Activo"	0,00
+174	"Queso Fundido Combinado"	"Queso fundido con dos ingredientes"	6	"Quesos fundidos Maiz"	110,00	"Activo"	0,00
+228	"Queso Fundido Costilla"	"Queso Fundido Costilla"	6	"Quesos fundidos Maiz"	100,00	"Activo"	0,00
+229	"Queso Fundido Champiñones"	"Queso Fundido Champiñones"	6	"Quesos fundidos Maiz"	100,00	"Activo"	0,00
+230	"Queso Fundido Pastor"	"Queso Fundido Pastor"	6	"Quesos fundidos Maiz"	100,00	"Activo"	0,00
+232	"Queso Fundido Arrachera"	"Queso Fundido Pollo"	6	"Quesos fundidos Maiz"	100,00	"Activo"	0,00
+37	"Vaso Agua Fresca del Dia"	"Agua fresca del día, varios sabores."	7	"Bebidas"	30,00	"Activo"	0,00
+38	"Jarra de agua de sabor"	"Jarra de agua fresca de sabor del dia"	7	"Bebidas"	100,00	"Activo"	0,00
+46	"Refresco de Sabor"	"Refresco de Sabor"	7	"Bebidas"	30,00	"Activo"	0,00
+51	"Café de olla"	"Tasa de café de olla calientito!"	7	"Bebidas"	25,00	"Activo"	0,00
+52	"Atole"	"Atole"	7	"Bebidas"	30,00	"Activo"	0,00
+89	"Agua Ciel SIN Gas 600 ml"	"Botella de Agua Ciel 600ml."	7	"Bebidas"	25,00	"Activo"	0,00
+91	"Cerveza Normal"	"Cerveza Precio Normal"	7	"Bebidas"	40,00	"Activo"	0,00
+92	"Cerveza Barrilito"	"Cerveza Barrilito"	7	"Bebidas"	35,00	"Activo"	0,00
+93	"Cerveza Premium"	"Cerveza Calidad Premium"	7	"Bebidas"	50,00	"Activo"	0,00
+95	"Vaso de Limonada"	"Vaso de limonada fresca"	7	"Bebidas"	40,00	"Activo"	0,00
+96	"Jarra de Limonada"	"Jarra de Limonada fresca"	7	"Bebidas"	110,00	"Activo"	0,00
+104	"Base Suero"	"Base Suero"	7	"Bebidas"	20,00	"Activo"	0,00
+105	"Base Michelada"	"Base Michelada"	7	"Bebidas"	20,00	"Activo"	0,00
+113	"Coca-Cola vidrio"	"Refresco Coca-Cola de vidrio"	7	"Bebidas"	30,00	"Activo"	0,00
+169	"Vaso de Naranjada"	"Vaso de Naranjada fresca"	7	"Bebidas"	40,00	"Activo"	0,00
+170	"Jarra de Naranjada"	"Jarra de Naranjada fresca"	7	"Bebidas"	110,00	"Activo"	0,00
+171	"Tizana Fria"	"Tizana Fria"	7	"Bebidas"	40,00	"Activo"	0,00
+172	"Tizana Caliente"	"Tizana Caliente"	7	"Bebidas"	40,00	"Activo"	0,00
+173	"Té"	"Té"	7	"Bebidas"	25,00	"Activo"	0,00
+322	"Coca-Cola light lata"	"Coca cola light de lata"	7	"Bebidas"	35,00	"Activo"	0,00
+324	"Refresco para llevar"	"Refresco para llevar"	7	"Bebidas"	32,00	"Activo"	0,00
+326	"Coca Cola Zero Lata"	"Coca Cola Zero Lata"	7	"Bebidas"	35,00	"Activo"	0,00
+327	"Coca-Cola Lata"	"Coca-Cola Lata"	7	"Bebidas"	35,00	"Activo"	0,00
+330	"Agua Topochico"	"Agua Mineral Topochico"	7	"Bebidas"	35,00	"Activo"	0,00
+337	"Soda Italiana"	"Soda de sabores"	7	"Bebidas"	50,00	"Activo"	0,00
+343	"Capuccino"	"Café capuccino"	7	"Bebidas"	50,00	"Activo"	0,00
+344	"Cafe Americano"	"Cafe Americano"	7	"Bebidas"	40,00	"Activo"	0,00
+345	"Té a base de leche"	"Té a base de leche"	7	"Bebidas"	60,00	"Activo"	0,00
+346	"Café Frio"	"Café frio"	7	"Bebidas"	60,00	"Activo"	0,00
+54	"Panqué de elote"	"Panqué de elote"	8	"Postres"	60,00	"Activo"	0,00
+55	"Flan"	"Flan"	8	"Postres"	50,00	"Activo"	0,00
+339	"chocoflan"	"Chocoflan"	8	"Postres"	60,00	"Activo"	0,00
+350	"Pay de queso"	"pay de queso"	8	"Postres"	50,00	"Activo"	0,00
+357	"Pay Tortuga"	"Pay Tortuga"	8	"Postres"	75,00	"Activo"	0,00
+57	"Tostada Maciza de Puerco"	"Tostada Maciza de Puerco"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+58	"Tostada Maciza de Res"	"Tostada Maciza de Res"	9	"Tostadas Preparadas"	45,00	"Activo"	0,00
+59	"Tostada Carnitas"	"Tostada de Carnitas"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+60	"Tostada de Trompa"	"Tostada de Trompa"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+61	"Tostada de Buche"	"Tostada de Buche"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+62	"Tostada de Azadura"	"Tostada de Azadura"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+64	"Tostada de Oreja"	"Tostada de Oreja"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+65	"Tostada de Lengua"	"Tostada de Lengua"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+66	"Tostada de Quesillo"	"Tostada de Quesillo"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+67	"Tostada de Pastor"	"Tostada con carne al Pastor"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+68	"Tostada de Bistec de Res"	"Tostada de Bistec de Res"	9	"Tostadas Preparadas"	45,00	"Activo"	0,00
+69	"Tostada de Chamorro"	"Tostada de Chamorro"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+148	"Tostada de pollo"	"Tostada de pollo"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+149	"Tostada de Costilla"	"Tostada de Costilla"	9	"Tostadas Preparadas"	45,00	"Activo"	0,00
+151	"Tostada Cabeza de Puerco"	"Tostada Cabeza de puerco"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+152	"Tostada de Nana"	"Tosatada de Nana"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+179	"Tostada de Surtida"	"Tostada con carne surtida"	9	"Tostadas Preparadas"	40,00	"Activo"	0,00
+300	"Tostada de Arrachera"	"Tostada de Arrachera"	9	"Tostadas Preparadas"	0,00	"Activo"	0,00
+348	"Tostada Arrachera"	"Tostada de arrachera"	9	"Tostadas Preparadas"	50,00	"Activo"	0,00
+83	"Pozole Grande"	"Pozole Grande"	10	"Pozoles"	100,00	"Activo"	0,00
+325	"Pozole de RES"	"Pozole con carne de Res"	10	"Pozoles"	110,00	"Activo"	0,00
+338	"Pozole de pollo"	"Pozole con carne de pollo"	10	"Pozoles"	100,00	"Activo"	0,00
+353	"Pozole SIN carne"	"Pozole sin carne"	10	"Pozoles"	100,00	"Activo"	0,00
+175	"Servicio 1"	"Cargo extra por servicio 1"	11	"Para llevar"	10,00	"Activo"	0,00
+176	"Servicio 2"	"Corto Extra por servicio 2"	11	"Para llevar"	15,00	"Activo"	0,00
+177	"Servicio 3"	"Cargo por servicio 3"	11	"Para llevar"	20,00	"Activo"	0,00
+178	"Desechable"	"Cargo por contenedor desechable"	11	"Para llevar"	5,00	"Activo"	0,00
+233	"Queso Fundido Combinado HARINA"	"Queso Fundido Combinado HARINA"	14	"Quesos Fundidos HARINA"	110,00	"Activo"	0,00
+234	"Queso Fundido Bistec HARINA"	"Queso Fundido Bistec HARINA"	14	"Quesos Fundidos HARINA"	100,00	"Activo"	0,00
+235	"Queso Fundido Costilla HARINA"	"Queso Fundido Costilla HARINA"	14	"Quesos Fundidos HARINA"	100,00	"Activo"	0,00
+236	"Queso Fundido Champ HARINA"	"Queso Fundido Champ HARINA"	14	"Quesos Fundidos HARINA"	100,00	"Activo"	0,00
+237	"Queso Fundido Pastor HARINA"	"Queso Fundido Pastor HARINA"	14	"Quesos Fundidos HARINA"	100,00	"Activo"	0,00
+239	"Queso Fundido Arrachera HARINA"	"Queso Fundido Pollo HARINA"	14	"Quesos Fundidos HARINA"	100,00	"Activo"	0,00
+240	"Queso Fundido Sencillo HARINA"	"Queso Fundido Sencillo HARINA"	14	"Quesos Fundidos HARINA"	90,00	"Activo"	0,00
+109	"300 grs. carne al pastor"	"Orden Carne Pastor 300 gr"	15	"Ordenes de Carne"	130,00	"Activo"	0,00
+116	"300 grs. carne de res"	"Orden de Carne de Res 300 gr."	15	"Ordenes de Carne"	150,00	"Activo"	0,00
+168	"300 grs.  carne de bistec"	"300 grs.  carne de bistec"	15	"Ordenes de Carne"	140,00	"Activo"	0,00
+281	"300 grs. carne de puerco"	"300 grs. carne de puerco"	15	"Ordenes de Carne"	130,00	"Activo"	0,00
+282	"1/2.  kg bistec"	"1/2.  kg bistec"	15	"Ordenes de Carne"	225,00	"Activo"	0,00
+283	"1/2.  kg res"	"1/2.  kg res"	15	"Ordenes de Carne"	225,00	"Activo"	0,00
+284	"1/2.  kg pastor"	"1/2.  kg pastor"	15	"Ordenes de Carne"	200,00	"Activo"	0,00
+285	"1 kg puerco"	"1 kg puerco"	15	"Ordenes de Carne"	400,00	"Activo"	0,00
+286	"1 kg bistec de res"	"1 kg bistec de res"	15	"Ordenes de Carne"	450,00	"Activo"	0,00
+287	"1. kg carne de res"	"1. kg carne de res"	15	"Ordenes de Carne"	450,00	"Activo"	0,00
+288	"1. kg  carne al pastor"	"1. kg  carne al pastor"	15	"Ordenes de Carne"	400,00	"Activo"	0,00
+290	"1/2.  kg carne puerco"	"1/2.  kg carne puerco"	15	"Ordenes de Carne"	200,00	"Activo"	0,00
+311	"1 kg Arrachera"	"1 kg Arrachera"	15	"Ordenes de Carne"	0,00	"Activo"	0,00
+318	"300 Gr. Arrachera"	"300 gramos de Arrachera servida con tortillas"	15	"Ordenes de Carne"	150,00	"Activo"	0,00
+319	"1/2 kg. Arrachera"	"1/2 kg. Arrachera"	15	"Ordenes de Carne"	0,00	"Activo"	0,00
+351	"1/2 kg. Arrachera"	"1/2 kg. Arrachera"	15	"Ordenes de Carne"	250,00	"Activo"	0,00
+352	"1 kg Arrachera"	"I kilo de arrachera"	15	"Ordenes de Carne"	500,00	"Activo"	0,00
+136	"Maciza de Res HARINA"	"Tacos de maciza de Res en Harina"	16	"Tacos Vapor HARINA"	26,00	"Activo"	0,00
+137	"Maciza de Puerco HARINA"	"Tacos de maciza de puerco en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+138	"Lengua de cerdo HARINA"	"Tacos de lengua de cerdo al vapor en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+139	"Carnitas HARINA"	"Tacos de carnitas en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+140	"Buche HARINA"	"Tacos de buche en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+141	"Oreja HARINA"	"Tacos de oreja de cerdo en tortilla de harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+142	"Azadura HARINA"	"Tacos de azadura en tortilla de harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+143	"Trompa HARINA"	"Tacos de trompa de cerdo en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+144	"Taco de Pollo HARINA"	"Taco de pollo al vapor en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+145	"Cabeza de Puerco HARINA"	"Taco de cabeza de puerco en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+146	"Nana en  HARINA"	"Taco de nana de cerdo en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+147	"Surtida HARINA"	"Taco de carne surtida en tortilla de Harina"	16	"Tacos Vapor HARINA"	22,00	"Activo"	0,00
+308	"Cabeza de Res HARINA"	"Tacos de cabeza de Res en Harina"	16	"Tacos Vapor HARINA"	26,00	"Activo"	0,00
+317	"Taco Lengua de Res HARINA"	"Taco Lengua de Res HARINA"	16	"Tacos Vapor HARINA"	28,00	"Activo"	0,00
+126	"Taco Bisteck HARINA"	"Taco de bisteck con tortilla de harina"	17	"Tacos Plancha HARINA"	26,00	"Activo"	0,00
+127	"Taco costilla HARINA"	"Taco de costilla de harina"	17	"Tacos Plancha HARINA"	26,00	"Activo"	0,00
+129	"Taco pastor HARINA"	"Taco al pastor elaborado con tortilla de harina"	17	"Tacos Plancha HARINA"	22,00	"Activo"	0,00
+293	"Taco Arrachera Harina"	"Taco de arrachera en tortilla de harina"	17	"Tacos Plancha HARINA"	32,00	"Activo"	0,00
+153	"Volcan Bistec de Res"	"Tostada con bistec de res y quesillo fundido"	18	"Volcanes"	50,00	"Activo"	0,00
+154	"Volcan Maciza de Res"	"Tostada con maciza de res y quesillo fundido"	18	"Volcanes"	50,00	"Activo"	0,00
+155	"Volcan de pollo"	"Tostada con pollo y quesillo fundido"	18	"Volcanes"	45,00	"Activo"	0,00
+156	"Volcan de Pastor"	"Tostada con carne al pastor y quesillo fundido"	18	"Volcanes"	45,00	"Activo"	0,00
+157	"Volcan de Costilla"	"Tostada con costilla  y quesillo fundido"	18	"Volcanes"	50,00	"Activo"	0,00
+159	"Volcan de Puerco"	"Tostada con carne de puerco y quesillo fundido"	18	"Volcanes"	45,00	"Activo"	0,00
+301	"Volcan de Arrachera"	"Volcan de Arrachera"	18	"Volcanes"	0,00	"Activo"	0,00
+349	"Volcan Arrachera"	"Volcan de arrachera"	18	"Volcanes"	55,00	"Activo"	0,00
+212	"Plato Suizo Bistec Harina"	"Plato Suizo Bistec Harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+213	"plato suizo al pastor harina"	"plato suizo al pastor harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+214	"Alambre Especial Harina"	"Alambre Especial Harina"	19	"Preparados HARINA"	130,00	"Activo"	0,00
+215	"mula terca de bistec harina"	"mula terca de bistec harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+216	"mula terca al pastor harina"	"mula terca al pastor harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+217	"mula terca combinada harina"	"mula terca combinada harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+219	"plato mixto bistec harina"	"plato mixto bistec harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+221	"plato mixto al pastor harina"	"plato mixto al pastor harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+226	"matahambre harina"	"matahambre harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+227	"vegetariano harina"	"vegetariano harina"	19	"Preparados HARINA"	0,00	"Activo"	0,00
+30	"Gringa Bistec"	"Tortilla de harina con queso y bistec"	20	"Gringas y más HARINA"	70,00	"Activo"	0,00
+31	"Sincronizada"	"Tortilla de harina con queso y jamón"	20	"Gringas y más HARINA"	50,00	"Activo"	0,00
+33	"Burrita de Bistec"	"Burrita de tortilla de harina con quesillo y bistec"	20	"Gringas y más HARINA"	45,00	"Activo"	0,00
+34	"Quesadilla Normal"	"Quesadilla Normal"	20	"Gringas y más HARINA"	40,00	"Activo"	0,00
+190	"Burrita Costilla"	"Burrita Costilla"	20	"Gringas y más HARINA"	45,00	"Activo"	0,00
+191	"Burrita Pastor"	"Burrita Pastor"	20	"Gringas y más HARINA"	40,00	"Activo"	0,00
+192	"Burrita Champiñones"	"Burrita Champiñones"	20	"Gringas y más HARINA"	40,00	"Activo"	0,00
+194	"Burrita de Pollo"	"Burrita de Pollo"	20	"Gringas y más HARINA"	40,00	"Activo"	0,00
+241	"quesadilla champiñónes"	"quesadilla champiñónes"	20	"Gringas y más HARINA"	65,00	"Activo"	0,00
+243	"quesadilla de pollo"	"quesadilla de pollo"	20	"Gringas y más HARINA"	65,00	"Activo"	0,00
+244	"Gringa de Costilla"	"Gringa de Costilla"	20	"Gringas y más HARINA"	70,00	"Activo"	0,00
+245	"Gringa de Pastor"	"Gringa de Pastor"	20	"Gringas y más HARINA"	65,00	"Activo"	0,00
+248	"Gringa de Pollo"	"Gringa de Pollo"	20	"Gringas y más HARINA"	65,00	"Activo"	0,00
+249	"quesadilla bistec"	"quesadilla bistec"	20	"Gringas y más HARINA"	70,00	"Activo"	0,00
+250	"quesadilla costilla"	"quesadilla costilla"	20	"Gringas y más HARINA"	70,00	"Activo"	0,00
+251	"quesadilla al pastor"	"quesadilla al pastor"	20	"Gringas y más HARINA"	65,00	"Activo"	0,00
+302	"Quesadilla de Arrachera"	"Quesadilla de Arrachera"	20	"Gringas y más HARINA"	75,00	"Activo"	0,00
+303	"Burrita de Arrachera"	"Burrita"	20	"Gringas y más HARINA"	50,00	"Activo"	0,00
+306	"Gringa de Arrachera"	"Gringa de Arrachera"	20	"Gringas y más HARINA"	0,00	"Activo"	0,00
+356	"Gringa Arrachera"	"Gringa con arrachera"	20	"Gringas y más HARINA"	75,00	"Activo"	0,00
+195	"Burrita de Bisteck MAIZ"	"Burrita de Bisteck MAIZ"	21	"Gringas y más MAIZ"	45,00	"Activo"	0,00
+196	"Burrita de Costilla MAIZ"	"Burrita de Costilla MAIZ"	21	"Gringas y más MAIZ"	45,00	"Activo"	0,00
+197	"Burrita de Pastor MAIZ"	"Burrita de Pastor MAIZ"	21	"Gringas y más MAIZ"	40,00	"Activo"	0,00
+199	"Burrita de Champiñones MAIZ"	"Burrita de Champiñones MAIZ"	21	"Gringas y más MAIZ"	40,00	"Activo"	0,00
+201	"Burrita de Pollo MAIZ"	"Burrita de Pollo MAIZ"	21	"Gringas y más MAIZ"	40,00	"Activo"	0,00
+255	"quesadilla bistec maiz"	"quesadilla bistec maiz"	21	"Gringas y más MAIZ"	70,00	"Activo"	0,00
+256	"quesadilla costilla maiz"	"quesadilla costilla maiz"	21	"Gringas y más MAIZ"	70,00	"Activo"	0,00
+257	"quesadilla al pastor maiz"	"quesadilla al pastor maiz"	21	"Gringas y más MAIZ"	65,00	"Activo"	0,00
+259	"quesadilla champiñónes maiz"	"quesadilla champiñónes maiz"	21	"Gringas y más MAIZ"	65,00	"Activo"	0,00
+261	"quesadilla de pollo maiz"	"quesadilla de pollo maiz"	21	"Gringas y más MAIZ"	65,00	"Activo"	0,00
+262	"quesadilla normal maiz"	"quesadilla normal maiz"	21	"Gringas y más MAIZ"	40,00	"Activo"	0,00
+263	"gringa bistec maiz"	"gringa bistec maiz"	21	"Gringas y más MAIZ"	70,00	"Activo"	0,00
+264	"gringa  costilla maiz"	"gringa  costilla maiz"	21	"Gringas y más MAIZ"	70,00	"Activo"	0,00
+265	"gringa al pastor maiz"	"gringa al pastor maiz"	21	"Gringas y más MAIZ"	65,00	"Activo"	0,00
+266	"gringa  champiñónes maiz"	"gringa  champiñónes maiz"	21	"Gringas y más MAIZ"	65,00	"Activo"	0,00
+268	"gringa de pollo maiz"	"gringa de pollo maiz"	21	"Gringas y más MAIZ"	65,00	"Activo"	0,00
+328	"Burrita de Arrachera MAIZ"	"Burrita de arrachera maiz"	21	"Gringas y más MAIZ"	0,00	"Activo"	0,00
+340	"Quesadilla arrachera MAIZ"	"Quesadilla arrachera MAIZ"	21	"Gringas y más MAIZ"	75,00	"Activo"	0,00
+341	"Gringa Arrachera MAIZ"	"Gringa Arrachera MAIZ"	21	"Gringas y más MAIZ"	70,00	"Activo"	0,00
+342	"Burrita Arrachera Maiz"	"Burrita Arrachera Maiz"	21	"Gringas y más MAIZ"	50,00	"Activo"	0,00
+355	"Sincronizada Maiz"	"Sincronizada Maiz"	21	"Gringas y más MAIZ"	50,00	"Activo"	0,00
