@@ -228,12 +228,244 @@ function calculateOrderCostAndDetails(int $orderId): array {
             $htmlRows .= "<td align=\"right\" width=\"15%\">$ " . number_format($finalPrice, 2) . "</td>";
             $htmlRows .= "</tr>";
 
-            $totalAmount += $finalPrice;
+            // Add to total only if product is active
+            if (intval($detail['Activo']) === 1) {
+                $totalAmount += $finalPrice;
+            }
         }
 
         return [$htmlRows, number_format($totalAmount, 2)];
     } catch (PDOException $e) {
         error_log('PDOException in calculateOrderCostAndDetails(): ' . $e->getMessage());
         return ['', '0.00'];
+    }
+}
+
+// ---------------------
+// Payments
+// ---------------------
+function obtenerIdTicket(PDO $pdo, int $idOrden): ?int {
+    $stmt = $pdo->prepare("SELECT int_consecutivo FROM tbl_ordenes WHERE id_orden_id = ?");
+    $stmt->execute([$idOrden]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) {
+        error_log("No se encontró id_orden_id = $idOrden en tbl_ordenes");
+    }
+
+    return $row ? (int)$row['int_consecutivo'] : null;
+}
+
+
+function nombreFormaPago(PDO $pdo, int $idFormaPago): string {
+    $stmt = $pdo->prepare("SELECT chr_forma_pago FROM tbl_formas_pago WHERE id_forma_pago = ? AND int_activo = 1");
+    $stmt->execute([$idFormaPago]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    return $row ? $row['chr_forma_pago'] : "Desconocido";
+}
+
+function obtenerIdControlFecha(PDO $pdo): int {
+    try {
+        // Get the last control fecha record that is still open (dt_finaliza_labores IS NULL)
+        $stmt = $pdo->query("SELECT id_control_fechas FROM tbl_control_fechas WHERE dt_finaliza_labores IS NULL ORDER BY id_control_fechas DESC LIMIT 1");
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($row && isset($row['id_control_fechas'])) {
+            return (int)$row['id_control_fechas'];
+        } else {
+            // No open control fecha found; you may want to handle this (return 0, or throw an exception)
+            return 0;
+        }
+    } catch (PDOException $e) {
+        error_log("Error in obtenerIdControlFecha: " . $e->getMessage());
+        return 0;
+    }
+}
+
+/**
+ * Calculate the total payments made for an order.
+ *
+ * @param PDO $pdo
+ * @param int $orderId
+ * @return float Total amount paid so far.
+ */
+function fChecaPagos(PDO $pdo, int $orderId): float {
+    try {
+        $stmt = $pdo->prepare("SELECT SUM(fl_total) as total_pagado FROM tbl_ordenes_cerradas WHERE id_orden_id = ?");
+        $stmt->execute([$orderId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $row && $row['total_pagado'] !== null ? (float)$row['total_pagado'] : 0.0;
+    } catch (PDOException $e) {
+        error_log("Error in fChecaPagos: " . $e->getMessage());
+        return 0.0;
+    }
+}
+
+/**
+ * Calculate the total cost and build order details HTML for a given order.
+ *
+ * @param PDO $pdo
+ * @param int $orderId
+ * @return array [string $htmlDetails, string $totalAmountFormatted]
+ */
+function sCalculaCosto(PDO $pdo, int $orderId): array {
+    $htmlRows = '';
+    $totalAmount = 0.0;
+
+    try {
+        // Get price type for the order
+        $stmt = $pdo->prepare("SELECT * FROM tbl_precio_tipo_ordenes WHERE id_orden = ?");
+        $stmt->execute([$orderId]);
+        $priceTypeRow = $stmt->fetch(PDO::FETCH_ASSOC);
+        $priceTypeId = $priceTypeRow ? intval($priceTypeRow['id_tipo_precio']) : 1;
+
+        // Query order details with joins, using vw_productos_con_precio for product info and price
+        $query = "
+            SELECT DISTINCT
+                pxo.int_orden_id AS Orden,
+                pxo.id_prod_x_orden AS IDPO,
+                o.int_nr_comanda AS Comanda,
+                tc.chr_ticketConsecutivo AS Consecutivo,
+                m.chr_mesa AS Mesa,
+                vpc.id_producto AS IDProd,
+                vpc.chr_nombre_prod AS Producto,
+                pxo.int_cantidad AS Cantidad,
+                tp.id_tipo_precio AS TipoPrecio,
+                tp.chr_nombre_precio AS CHRTipoPrecio,
+                o.dt_horafecha_orden AS HoraFecha,
+                o.id_control_fecha AS ControlFecha,
+                pxo.bool_activo AS Activo,
+                pxo.bool_impreso AS Impreso,
+                vpc.fl_ordenar AS Ordenar,
+                vpc.precio_actual AS Precio
+            FROM tbl_prods_x_orden pxo
+            LEFT JOIN tbl_ordenes o ON o.id_orden_id = pxo.int_orden_id
+            LEFT JOIN vw_productos_con_precio vpc ON pxo.int_producto_id = vpc.id_producto
+            LEFT JOIN tbl_precio_tipo_ordenes pto ON pxo.int_orden_id = pto.id_orden
+            LEFT JOIN tbl_tipos_precios tp ON tp.id_tipo_precio = pto.id_tipo_precio
+            LEFT JOIN tbl_ticket_cons tc ON o.int_consecutivo = tc.id_ticketNrConsecutivo
+            LEFT JOIN tbl_mesas m ON m.id_mesa_id = o.int_mesa
+            WHERE pxo.int_orden_id = ?
+            ORDER BY o.id_control_fecha
+        ";
+        $stmtDetails = $pdo->prepare($query);
+        $stmtDetails->execute([$orderId]);
+        $orderDetails = $stmtDetails->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($orderDetails as $detail) {
+            $quantity = intval($detail['Cantidad']);
+            $product = htmlspecialchars($detail['Producto']);
+            $price = floatval($detail['Precio'] ?? 0);
+
+            // Check for active promotions
+            $promoQuery = "SELECT * FROM tbl_promociones WHERE id_producto = ? AND bit_activo = 1";
+            $stmtPromo = $pdo->prepare($promoQuery);
+            $stmtPromo->execute([$detail['IDProd']]);
+            $promo = $stmtPromo->fetch(PDO::FETCH_ASSOC);
+
+            $finalPrice = $price * $quantity;
+
+            if ($promo) {
+                // Check if promotion is valid today (assuming chr_dias_valido is a string with 7 chars for days)
+                $dayOfWeek = date('N'); // 1 (Mon) to 7 (Sun)
+                if (isset($promo['chr_dias_valido']) && strlen($promo['chr_dias_valido']) >= $dayOfWeek) {
+                    if ($promo['chr_dias_valido'][$dayOfWeek - 1] === '1') {
+                        $discount = floatval($promo['fl_descuento']);
+                        $finalPrice = $finalPrice - ($finalPrice * $discount);
+                    }
+                }
+            }
+
+            // Add extra costs for variants
+            $extraCost = 0.0;
+            $optionQuery = "SELECT * FROM tbl_prods_orden_opciones WHERE id_prod_x_orden = ?";
+            $stmtOptions = $pdo->prepare($optionQuery);
+            $stmtOptions->execute([$detail['IDPO']]);
+            $options = $stmtOptions->fetchAll(PDO::FETCH_ASSOC);
+
+            foreach ($options as $option) {
+                $variantQuery = "SELECT * FROM tbl_prods_variantes WHERE id_producto = ? AND id_variante = ? AND int_activo = 1 ORDER BY id_producto, id_variante";
+                $stmtVariant = $pdo->prepare($variantQuery);
+                $stmtVariant->execute([$detail['IDProd'], $option['id_variante_platillo']]);
+                $variants = $stmtVariant->fetchAll(PDO::FETCH_ASSOC);
+
+                foreach ($variants as $variant) {
+                    $costDetailQuery = "SELECT * FROM tbl_costos_extra_var_prod WHERE id_producto_variante = ?";
+                    $stmtCostDetail = $pdo->prepare($costDetailQuery);
+                    $stmtCostDetail->execute([$variant['id_prods_variantes']]);
+                    $costDetails = $stmtCostDetail->fetchAll(PDO::FETCH_ASSOC);
+
+                    foreach ($costDetails as $costDetail) {
+                        if (intval($costDetail['id_tipo_precio']) === $priceTypeId) {
+                            $extraCost += floatval($costDetail['fl_costo_extra']) * $quantity;
+                        }
+                    }
+                }
+            }
+
+            $finalPrice += $extraCost;
+
+            // Determine row style based on active status
+            $rowStyle = intval($detail['Activo']) === 1 ? 'font-size: medium;' : 'font-size: medium; text-decoration: line-through;';
+
+            // Build HTML row
+            $htmlRows .= "<tr style=\"$rowStyle\">";
+            $htmlRows .= "<td align=\"center\" width=\"20%\">{$quantity} x </td>";
+            $htmlRows .= "<td width=\"65%\">{$product}</td>";
+            $htmlRows .= "<td align=\"right\" width=\"15%\">$ " . number_format($finalPrice, 2) . "</td>";
+            $htmlRows .= "</tr>";
+
+            // Add to total only if product is active
+            if (intval($detail['Activo']) === 1) {
+                $totalAmount += $finalPrice;
+            }
+        }
+
+        return [$htmlRows, number_format($totalAmount, 2)];
+    } catch (PDOException $e) {
+        error_log('PDOException in sCalculaCosto(): ' . $e->getMessage());
+        return ['', '0.00'];
+    }
+}
+
+function renderFormaPagoDropdown(PDO $conn, $selectedId = null) {
+    $html = '<select name="forma_pago" id="forma_pago" class="form-select" required>';
+
+    $stmt = $conn->query("SELECT id_forma_pago, chr_forma_pago FROM tbl_formas_pago WHERE int_activo = 1");
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $id = htmlspecialchars($row['id_forma_pago']);
+        $label = htmlspecialchars($row['chr_forma_pago']);
+        $selected = ($selectedId !== null && $selectedId == $id) ? ' selected' : '';
+        $html .= "<option value='{$id}'{$selected}>{$label}</option>";
+    }
+
+    $html .= '</select>';
+
+    return $html;
+}
+
+// === Rebuilt findPrice() using control date ===
+function findPrice($conn, $productId, $priceType, $controlDate) {
+    $sql = "SELECT dbl_precio 
+            FROM tbl_precios_productos 
+            WHERE id_producto = :productId 
+              AND int_tipo_precio = :priceType 
+              AND bit_activo = 1 
+              AND (dat_fecha_precio_activo IS NULL OR dat_fecha_precio_activo <= :controlDate)
+            ORDER BY dat_fecha_precio_activo DESC 
+            LIMIT 1";
+
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([
+        ':productId' => $productId,
+        ':priceType' => $priceType,
+        ':controlDate' => $controlDate,
+    ]);
+
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($row && isset($row['dbl_precio'])) {
+        return floatval($row['dbl_precio']);
+    } else {
+        return 0.0;
     }
 }

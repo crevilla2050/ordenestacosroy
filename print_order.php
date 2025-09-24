@@ -94,14 +94,47 @@ try {
     exit;
 }
 
-// Load template HTML
 $templateHtml = file_get_contents('Templates/ticket_template.html');
 if ($templateHtml === false) {
     echo "Error loading ticket template.";
     exit;
 }
 
-// Replace placeholders
+try {
+    // Fetch payments for the order
+    $stmtPayments = $pdo->prepare("SELECT oc.fl_total, fp.chr_forma_pago
+        FROM tbl_ordenes_cerradas oc
+        LEFT JOIN tbl_formas_pago fp ON oc.int_forma_pago = fp.id_forma_pago
+        WHERE oc.id_orden_id = ?");
+    $stmtPayments->execute([$orderId]);
+    $payments = $stmtPayments->fetchAll(PDO::FETCH_ASSOC);
+
+    $totalPayments = 0.0;
+    $paymentsHtml = "<table style='width:100%; border-collapse: collapse; margin-top: 10px;'>";
+    $paymentsHtml .= "<thead><tr><th style='border-bottom: 1px solid #000; text-align:left;'>Forma de Pago</th><th style='border-bottom: 1px solid #000; text-align:right;'>Monto</th></tr></thead><tbody>";
+
+    foreach ($payments as $payment) {
+        $totalPayments += floatval($payment['fl_total']);
+        $paymentsHtml .= "<tr><td>" . htmlspecialchars($payment['chr_forma_pago']) . "</td><td style='text-align:right;'>$ " . number_format($payment['fl_total'], 2) . "</td></tr>";
+    }
+    $paymentsHtml .= "</tbody></table>";
+
+    $change = $totalPayments - $totalAmount;
+    if ($change < 0) {
+        $change = 0.0;
+    }
+
+    // Format change with 2 decimals and comma as decimal separator if needed
+    $changeFormatted = number_format($change, 2, '.', ',');
+
+    $changeHtml = "<p><strong>Cambio: </strong>$ " . $changeFormatted . "</p>";
+
+} catch (Exception $e) {
+    $paymentsHtml = "<p>Error fetching payments.</p>";
+    $changeHtml = "";
+}
+
+// Add payments and change info to replacements
 $replacements = [
     '@@DateTime@@' => date('l, Y-m-d H:i'),
     '@@TicketNr@@' => htmlspecialchars($order['chr_ticketConsecutivo']),
@@ -111,7 +144,7 @@ $replacements = [
     '@@DatosSuc2@@' => htmlspecialchars($store['chr_dir2']),
     '@@DatosSuc3@@' => htmlspecialchars($store['chr_dir3']),
     '@@TelefonoSuc@@' => htmlspecialchars($store['chr_telefono1']),
-    '@@DetalleOrden@@' => $orderDetailsHtml,
+    '@@DetalleOrden@@' => $orderDetailsHtml . $paymentsHtml . $changeHtml,
     '@@TotalLetra@@' => $totalInWords,
     '@@Total@@' => $totalAmount,
 ];
@@ -124,6 +157,7 @@ $outputHtml = str_replace(array_keys($replacements), array_values($replacements)
 <head>
     <meta charset="UTF-8">
     <title>Ticket de Orden</title>
+    <link href="assets/css/custom.css" rel="stylesheet">
     <style>
         body {
             position: relative;
@@ -147,16 +181,24 @@ $outputHtml = str_replace(array_keys($replacements), array_values($replacements)
 echo $outputHtml;
 ?>
 <script>
-    function printTicket() {
-        // Use a small delay to ensure the page is fully rendered before printing
+function printTicket() {
+    // Use a small delay to ensure the page is fully rendered before printing
+    setTimeout(() => {
+        window.print();
         setTimeout(() => {
-            window.print();
-        }, 100);
-        // TODO: Implement PDF generation and saving if needed
-    }
-    function cancelPrint() {
-        window.close();
-    }
+            window.close();
+        }, 500);
+    }, 100);
+    // TODO: Implement PDF generation and saving if needed
+}
+function cancelPrint() {
+    window.close();
+}
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    printTicket();
+});
 </script>
 <div style="text-align: center; margin-top: 20px;">
     <button onclick="printTicket()" style="margin-right: 10px; padding: 10px 20px; font-size: 16px;">Imprimir</button>

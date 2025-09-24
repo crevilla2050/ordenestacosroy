@@ -14,14 +14,16 @@ if (!isset($_SESSION['user_id'])) {
     exit;
 }
 
-// Get logged in user's username
+// Get logged in user's username and status
 try {
-    $stmtUser = $pdo->prepare("SELECT chr_username FROM tbl_usuarios WHERE id_usuario = ?");
+    $stmtUser = $pdo->prepare("SELECT chr_login, int_status FROM tbl_usuarios WHERE id_usuario = ?");
     $stmtUser->execute([$_SESSION['user_id']]);
     $userRow = $stmtUser->fetch(PDO::FETCH_ASSOC);
-    $loggedInUsername = $userRow ? htmlspecialchars($userRow['chr_username']) : 'Usuario';
+    $loggedInUsername = $userRow ? htmlspecialchars($userRow['chr_login']) : 'Usuario';
+    $userStatus = $userRow ? intval($userRow['int_status']) : 1;
 } catch (PDOException $e) {
     $loggedInUsername = 'Usuario';
+    $userStatus = 1;
 }
 
 // Set control fecha session variable
@@ -86,6 +88,7 @@ if (isset($_GET['order_id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tacos Roy Main</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/css/custom.css" rel="stylesheet">
 </head>
 <body>
 
@@ -119,7 +122,7 @@ if (isset($_SESSION['message']) && $_SESSION['message'] !== '') {
           <a class="nav-link active" aria-current="page" href="#">Inicio</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#">Productos</a>
+          <a class="nav-link" href="products.php">Productos</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="logout.php">Logout</a>
@@ -135,19 +138,79 @@ if (isset($_SESSION['message']) && $_SESSION['message'] !== '') {
 
 <div class="container-fluid mt-3">
     <div class="row">
-        <div class="col-md-3">
+        <div class="col-lg-2 col-md-3 col-sm-12">
             <h5>Acciones</h5>
-    <form method="post" action="actions.php" id="orderForm" novalidate>
-        <input type="hidden" name="selected_table" id="selected_table" value="" />
-        <input type="hidden" name="new_order" id="new_order" value="0" />
-        <input type="hidden" name="order_id" id="order_id" value="" />
-        <input type="hidden" name="table_id" id="table_id" value="" />
-        <input type="hidden" name="comanda_number" id="comanda_number" value="" />
-        <input type="hidden" name="tipo_precio_id" id="tipo_precio_id" value="" />
-        <input type="hidden" name="cancel_order" id="cancel_order" value="" />
-        <button type="button" id="btnNuevaOrden" class="btn btn-primary mb-2 w-100">Nueva Orden</button>
-        <button type="submit" name="modify_order" class="btn btn-secondary mb-2 w-100" disabled id="btnModifyOrder" onclick="return setModifyOrderHiddenFields(event)">Modificar Orden</button>
-        <button type="submit" name="cancel_order" class="btn btn-danger mb-2 w-100" disabled id="btnCancelOrder">Cancelar Orden</button>
+            <form method="post" action="actions.php" id="orderForm" novalidate>
+                <input type="hidden" name="selected_table" id="selected_table" value="" />
+                <input type="hidden" name="new_order" id="new_order" value="0" />
+                <input type="hidden" name="order_id" id="order_id" value="" />
+                <input type="hidden" name="table_id" id="table_id" value="" />
+                <input type="hidden" name="comanda_number" id="comanda_number" value="" />
+                <input type="hidden" name="tipo_precio_id" id="tipo_precio_id" value="" />
+                <input type="hidden" name="cancel_order" id="cancel_order" value="" />
+                <div class="button-group d-flex flex-column">
+                    <button type="button" id="btnNuevaOrden" class="btn btn-primary mb-2 w-100">Nueva Orden</button>
+                    <button type="submit" name="modify_order" class="btn btn-secondary mb-2 w-100" disabled id="btnModifyOrder" onclick="return setModifyOrderHiddenFields(event)">Modificar Orden</button>
+                    <button type="submit" name="cancel_order" class="btn btn-danger mb-2 w-100" id="btnCancelOrder" <?php if ($userStatus < 2) echo 'style="display:none;"'; else echo ''; ?>>Cancelar Orden</button>
+                    <button type="button" id="btnCloseOrder" class="btn btn-success mb-2 w-100" aria-disabled="false" <?php if ($userStatus < 2) echo 'style="display:none;"'; else echo ''; ?>>Cobrar Orden</button>
+                    <button type="button" name="print_account" class="btn btn-info mb-2 w-100" disabled id="btnPrintAccount" onclick="openPrintPreview()">Imprimir Cuenta</button>
+                    <!-- Modal for elevated user credentials -->
+                    <div class="modal fade" id="elevatedUserModal" tabindex="-1" aria-labelledby="elevatedUserModalLabel" aria-hidden="true">
+                      <div class="modal-dialog">
+                        <form id="elevatedUserForm" class="modal-content" novalidate>
+                          <div class="modal-header">
+                            <h5 class="modal-title" id="elevatedUserModalLabel">Autenticación Requerida</h5>
+                            <button type="button" class="btn btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                          </div>
+                          <div class="modal-body">
+                            <div class="mb-3">
+                              <label for="elevatedUsername" class="form-label">Usuario</label>
+                              <input type="text" class="form-control" id="elevatedUsername" name="elevatedUsername" required>
+                            </div>
+                            <div class="mb-3">
+                              <label for="elevatedPassword" class="form-label">Contraseña</label>
+                              <input type="password" class="form-control" id="elevatedPassword" name="elevatedPassword" required>
+                            </div>
+                            <div id="elevatedUserError" class="text-danger" style="display:none;"></div>
+                          </div>
+                          <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Autenticar</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="col-lg-10 col-md-9 col-sm-12">
+            <table class="table table-striped table-hover" id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Orden</th>
+                        <th>Comanda</th>
+                        <th>Hora</th>
+                        <th>Mesa</th>
+                        <th>Status</th>
+                        <th>TicketNR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($orders as $order): ?>
+                    <tr data-order-id="<?= htmlspecialchars($order['Orden'] ?? '') ?>" class="order-row" tabindex="0" role="button" aria-pressed="false">
+                        <td><?= htmlspecialchars($order['Orden'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($order['Comanda'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($order['Hora'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($order['Mesa'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($order['Status'] ?? '') ?></td>
+                        <td><?= htmlspecialchars($order['TicketNR'] ?? '') ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 
 <!-- Modal for elevated user credentials -->
 <div class="modal fade" id="elevatedUserModal" tabindex="-1" aria-labelledby="elevatedUserModalLabel" aria-hidden="true">
@@ -283,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-    <button type="button" id="btnCloseOrder" class="btn btn-success mb-2 w-100 disabled" aria-disabled="true" disabled>Cobrar Orden</button>
+    
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -333,7 +396,7 @@ document.addEventListener('DOMContentLoaded', function() {
         updateCobrarOrdenLink();
     });
     </script>
-    <button type="button" name="print_account" class="btn btn-info mb-2 w-100" disabled id="btnPrintAccount" onclick="openPrintPreview()">Imprimir Cuenta</button>
+
 </form>
 
 <script>
@@ -417,32 +480,6 @@ function setModifyOrderHiddenFields(event) {
             </div>
         </div>
         <div class="col-md-9">
-            <h5>Órdenes Abiertas</h5>
-            <table class="table table-striped table-hover" id="ordersTable">
-                <thead>
-                    <tr>
-                        <th>Orden</th>
-                        <th>Comanda</th>
-                        <th>Hora</th>
-                        <th>Mesa</th>
-                        <th>Status</th>
-                        <th>TicketNR</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($orders as $order): ?>
-                    <tr data-order-id="<?= htmlspecialchars($order['Orden'] ?? '') ?>" class="order-row" tabindex="0" role="button" aria-pressed="false">
-                        <td><?= htmlspecialchars($order['Orden'] ?? '') ?></td>
-                        <td><?= htmlspecialchars($order['Comanda'] ?? '') ?></td>
-                        <td><?= htmlspecialchars($order['Hora'] ?? '') ?></td>
-                        <td><?= htmlspecialchars($order['Mesa'] ?? '') ?></td>
-                        <td><?= htmlspecialchars($order['Status'] ?? '') ?></td>
-                        <td><?= htmlspecialchars($order['TicketNR'] ?? '') ?></td>
-                    </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-
             <h5 id="orderDetailsTitle" style="display:none;">Detalles de la Orden</h5>
             <div id="orderDetailsInfo"></div>
             <table class="table table-bordered table-sm" id="orderDetailsTable" style="display:none;">

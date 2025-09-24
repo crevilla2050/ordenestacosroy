@@ -1,0 +1,13 @@
+[Unit]
+Description=Backup Sync Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+ExecStart=/home/%i/musicenv/bin/python /var/www/html/ordenestacosroy/admin/backup_sync_daemon.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
